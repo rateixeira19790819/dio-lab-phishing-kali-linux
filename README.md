@@ -1,22 +1,61 @@
-# Simulação de Phishing em Ambiente Controlado com Kali Linux
+ 
+# Phishing e Captura de Credenciais em Ambiente Local (Laboratório DIO)
 
-Objetivo do Laboratório
-Compreender como ataques de engenharia social baseados em clonagem de páginas de login funcionam na prática, analisar como credenciais são interceptadas em um cenário simulado e identificar mecanismos de defesa para mitigar esse tipo de ameaça.
+> **Aviso:** Este projeto foi desenvolvido exclusivamente para fins educacionais em ambiente virtualizado isolado (Oracle VirtualBox), utilizando formulário HTML próprio e dados fictícios de teste.
 
-**Aviso Legal e Ético:** Todo o laboratório foi executado exclusivamente em ambiente virtualizado e controlado para aprendizado defensivo. Nenhuma técnica aqui descrita deve ser aplicada em sistemas, redes ou alvos sem autorização expressa.
+## Ferramentas
 
-Ferramentas utilizadas
-Kali Linux
-setoolkit
+* Kali Linux
+* setoolkit (Social-Engineer Toolkit)
+* HTML5 (formulário local de teste)
 
-Configurando o Phishing no Kali Linux
-Acesso root: sudo su
-Iniciando o setoolkit: setoolkit
-Tipo de ataque: Social-Engineering Attacks
-Vetor de ataque: Web Site Attack Vectors
-Método de ataque: Credential Harvester Attack Method 
-Método de ataque: Site Cloner
-Obtendo o endereço da máquina: ifconfig
-URL para clone: http://www.facebook.com
+## Criando o Formulário HTML Local
+
+* Criação do diretório do laboratório: `mkdir -p ~/lab-html`
+* Criação do arquivo `index.html` com formulário `POST` (`usuario` e `senha` fictícios): `/home/kali/lab-html/index.html`
+* Verificação do conteúdo do arquivo: `cat ~/lab-html/index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab Local DIO</title>
+</head>
+<body>
+  <h2>Formulario de Teste Local</h2>
+  <form action="/login" method="POST">
+    <label>Utilizador de teste:</label><br>
+    <input type="text" name="usuario" required><br><br>
+    <label>Palavra-passe de teste:</label><br>
+    <input type="password" name="senha" required><br><br>
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+</html>
+
+## Configurando o Phishing no Kali Linux
+
+* Acesso root e execução do SET: `sudo setoolkit`
+* Tipo de ataque: `Social-Engineering Attacks`
+* Vetor de ataque: `Web Site Attack Vectors`
+* Método de ataque: `Credential Harvester Attack Method`
+* Método de importação: `Custom Import`
+* IP para o POST back: `192.158.3.23` (ou endereço IPv4 local da VM obtido com `ip -4 addr show`)
+* Caminho do website importado: `/home/kali/lab-html`
+* Opção de cópia: `Copy just the index.html`
+* URL de referência informada: `http://192.158.3.23`
+* Porta do servidor local iniciada pelo SET: `80`
+
+[*] The Social-Engineer Toolkit Credential Harvester Attack
+[*] Credential Harvester is running on port 80
+[*] Information will be displayed to you as it arrives below:
+
+Resultado:
+<img width="533" height="394" alt="Formulário teste local" src="https://github.com/user-attachments/assets/0bd96a8f-138e-43d5-b0f9-277f555425e4" />
+
+<img width="1104" height="448" alt="resultado do teste" src="https://github.com/user-attachments/assets/0f8c5f76-627b-4dd5-a224-535c9bced5ce" />
+
+
 
 
